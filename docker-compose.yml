@@ -1,0 +1,111 @@
+version: '3.8'
+
+services:
+  wordpress:
+    build:
+      context: .
+      dockerfile: Dockerfile.wordpress
+    container_name: wp-plugin-dev
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress_password
+      WORDPRESS_DB_NAME: wordpress_db
+      WORDPRESS_DEBUG: 1
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_DEBUG', true);
+        define('WP_DEBUG_LOG', true);
+        define('WP_DEBUG_DISPLAY', false);
+        define('SCRIPT_DEBUG', true);
+        define('WP_ENVIRONMENT_TYPE', 'local');
+        define('WP_MEMORY_LIMIT', '512M');
+        define('WP_MAX_MEMORY_LIMIT', '512M');
+    volumes:
+      - ..:/var/www/html
+      - wp-plugin-logs:/var/www/html/wp-content/debug
+      - php-plugin-logs:/var/log/php
+      - apache-plugin-logs:/var/log/apache2
+      - composer-plugin-cache:/root/.composer
+    depends_on:
+      - db
+    networks:
+      - wp-plugin-network
+
+  db:
+    image: mariadb:11.4
+    container_name: wp-plugin-mariadb
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: wordpress_db
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress_password
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+    volumes:
+      - db-plugin-data:/var/lib/mysql
+      - mysql-plugin-logs:/var/log/mysql
+      - ./mariadb-custom.cnf:/etc/mysql/conf.d/custom.cnf:ro
+    networks:
+      - wp-plugin-network
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: wp-plugin-phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: wordpress
+      PMA_PASSWORD: wordpress_password
+      MYSQL_ROOT_PASSWORD: root_password
+    depends_on:
+      - db
+    networks:
+      - wp-plugin-network
+    volumes:
+      - pma-plugin-sessions:/sessions
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: wp-plugin-mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - wp-plugin-network
+
+volumes:
+  db-plugin-data:
+    name: db-plugin-data
+    driver: local
+  wp-plugin-logs:
+    name: wp-plugin-logs
+    driver: local
+  php-plugin-logs:
+    name: php-plugin-logs
+    driver: local
+  apache-plugin-logs:
+    name: apache-plugin-logs
+    driver: local
+  mysql-plugin-logs:
+    name: mysql-plugin-logs
+    driver: local
+  composer-plugin-cache:
+    name: composer-plugin-cache
+    driver: local
+  pma-plugin-sessions:
+    name: pma-plugin-sessions
+    driver: local
+
+networks:
+  wp-plugin-network:
+    driver: bridge 

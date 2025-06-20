@@ -1,0 +1,32 @@
+[mysql]
+default-character-set = utf8mb4
+
+[mysqld]
+# Configurações básicas
+bind-address = 0.0.0.0
+port = 3306
+max_connections = 200
+max_user_connections = 100
+
+# Configurações de charset
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+init-connect = 'SET NAMES utf8mb4'
+
+# Configurações de performance para desenvolvimento
+innodb_buffer_pool_size = 256M
+innodb_log_file_size = 64M
+innodb_flush_log_at_trx_commit = 2
+innodb_flush_method = O_DIRECT
+
+# Configurações de logs
+log_error = /var/log/mysql/error.log
+slow_query_log = 1
+slow_query_log_file = /var/log/mysql/slow.log
+long_query_time = 2
+
+# Configurações de desenvolvimento
+sql-mode = "STRICT_TRANS_TABLES,NO_ZERO_DATE,NO_ZERO_IN_DATE,ERROR_FOR_DIVISION_BY_ZERO"
+
+[client]
+default-character-set = utf8mb4 

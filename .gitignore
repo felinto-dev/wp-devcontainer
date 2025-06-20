@@ -1,0 +1,20 @@
+# Arquivos temporários
+*.tmp
+*.temp
+*.log
+
+# Arquivos de cache
+.cache/
+*.cache
+
+# Arquivos de configuração local
+.env
+.env.local
+
+# Arquivos de backup
+*.bak
+*.backup
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db 

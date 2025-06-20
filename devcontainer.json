@@ -1,0 +1,172 @@
+{
+    "name": "WordPress Plugin Development Environment",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "wordpress",
+    "workspaceFolder": "/var/www/html/",
+    "features": {
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+        "ghcr.io/devcontainers/features/python:1": {}
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "wordpresstoolbox.wordpress-toolbox",
+                "bmewburn.vscode-intelephense-client",
+                "humao.rest-client",
+                "ms-vscode.vscode-json",
+                "redhat.vscode-yaml",
+                "junstyle.php-cs-fixer",
+                "ms-vscode.vscode-html-languageservice",
+                "bradlc.vscode-tailwindcss",
+                "formulahendry.auto-rename-tag",
+                "christian-kohler.path-intellisense",
+                "ms-vscode.vscode-typescript-next"
+            ],
+            "settings": {
+                "php.validate.executablePath": "/usr/local/bin/php",
+                "intelephense.files.maxSize": 5000000,
+                "intelephense.environment.phpVersion": "8.3",
+                "intelephense.stubs": [
+                    "apache",
+                    "bcmath",
+                    "bz2",
+                    "calendar",
+                    "com_dotnet",
+                    "Core",
+                    "ctype",
+                    "curl",
+                    "date",
+                    "dba",
+                    "dom",
+                    "enchant",
+                    "exif",
+                    "fileinfo",
+                    "filter",
+                    "fpm",
+                    "ftp",
+                    "gd",
+                    "hash",
+                    "iconv",
+                    "imap",
+                    "intl",
+                    "json",
+                    "ldap",
+                    "libxml",
+                    "mbstring",
+                    "mcrypt",
+                    "meta",
+                    "mysqli",
+                    "oci8",
+                    "odbc",
+                    "openssl",
+                    "pcntl",
+                    "pcre",
+                    "PDO",
+                    "pdo_ibm",
+                    "pdo_mysql",
+                    "pdo_pgsql",
+                    "pdo_sqlite",
+                    "pgsql",
+                    "Phar",
+                    "posix",
+                    "pspell",
+                    "readline",
+                    "recode",
+                    "Reflection",
+                    "regex",
+                    "session",
+                    "shmop",
+                    "SimpleXML",
+                    "snmp",
+                    "soap",
+                    "sockets",
+                    "sodium",
+                    "SPL",
+                    "sqlite3",
+                    "standard",
+                    "superglobals",
+                    "sybase",
+                    "sysvmsg",
+                    "sysvsem",
+                    "sysvshm",
+                    "tidy",
+                    "tokenizer",
+                    "wddx",
+                    "xml",
+                    "xmlreader",
+                    "xmlrpc",
+                    "xmlwriter",
+                    "xsl",
+                    "zip",
+                    "zlib",
+                    "wordpress"
+                ],
+                "files.associations": {
+                    "*.php": "php"
+                },
+                "emmet.includeLanguages": {
+                    "php": "html"
+                },
+                "files.exclude": {
+                    "**/wp-admin": true,
+                    "**/wp-includes": true,
+                    "index.php": true,
+                    "wp-login.php": true,
+                    "wp-signup.php": true,
+                    "wp-activate.php": true,
+                    "wp-blog-header.php": true,
+                    "wp-comments-post.php": true,
+                    "wp-config-sample.php": true,
+                    "wp-cron.php": true,
+                    "wp-links-opml.php": true,
+                    "wp-load.php": true,
+                    "wp-mail.php": true,
+                    "wp-settings.php": true,
+                    "wp-trackback.php": true,
+                    "xmlrpc.php": true,
+                    "license.txt": true,
+                    "readme.html": true,
+                    "pbcopy": true,
+                    "**/wp-content/uploads": true,
+                    "**/wp-content/upgrade": true,
+                    "**/wp-content/themes/twenty*": true,
+                    "**/wp-content/plugins/akismet": true,
+                    "**/wp-content/plugins/hello.php": true,
+                    "**/.git": true,
+                    "**/node_modules": true,
+                    "**/vendor": true,
+                    "**/.DS_Store": true,
+                    "**/*.log": true
+                }
+            }
+        }
+    },
+    "forwardPorts": [
+        80,
+        3306,
+        8080
+    ],
+    "portsAttributes": {
+        "80": {
+            "label": "WordPress Site",
+            "protocol": "http",
+            "onAutoForward": "notify"
+        },
+        "3306": {
+            "label": "MariaDB Database",
+            "onAutoForward": "silent"
+        },
+        "8080": {
+            "label": "PHPMyAdmin",
+            "protocol": "http",
+            "onAutoForward": "silent"
+        }
+    },
+    "postCreateCommand": "bash .devcontainer/setup.sh",
+    "remoteEnv": {
+        "WORDPRESS_DB_HOST": "db",
+        "WORDPRESS_DB_USER": "wordpress",
+        "WORDPRESS_DB_PASSWORD": "wordpress_password",
+        "WORDPRESS_DB_NAME": "wordpress_db"
+    }
+}
