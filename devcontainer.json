@@ -20,7 +20,8 @@
                 "bradlc.vscode-tailwindcss",
                 "formulahendry.auto-rename-tag",
                 "christian-kohler.path-intellisense",
-                "ms-vscode.vscode-typescript-next"
+                "ms-vscode.vscode-typescript-next",
+                "Augment.vscode-augment"
             ],
             "settings": {
                 //"intelephense.diagnostics.undefinedSuperglobals": false,
