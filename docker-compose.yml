@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 services:
   wordpress:
@@ -29,6 +29,7 @@ services:
       - php-plugin-logs:/var/log/php
       - apache-plugin-logs:/var/log/apache2
       - composer-plugin-cache:/root/.composer
+      - ~/.qwen/oauth_creds.json:/root/.qwen/oauth_creds.json
     depends_on:
       - db
     networks:
@@ -108,4 +109,4 @@ volumes:
 
 networks:
   wp-plugin-network:
-    driver: bridge 
+    driver: bridge
