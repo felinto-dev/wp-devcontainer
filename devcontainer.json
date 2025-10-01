@@ -5,7 +5,8 @@
     "workspaceFolder": "/var/www/html/",
     "features": {
         "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
-        "ghcr.io/devcontainers/features/python:1": {}
+        "ghcr.io/devcontainers/features/python:1": {},
+        "ghcr.io/va-h/devcontainers-features/uv:1": {}
     },
     "customizations": {
         "vscode": {
