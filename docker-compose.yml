@@ -30,6 +30,7 @@ services:
       - apache-plugin-logs:/var/log/apache2
       - composer-plugin-cache:/root/.composer
       - ~/.qwen/oauth_creds.json:/root/.qwen/oauth_creds.json
+      - ~/.gemini/oauth_creds.json:/root/.gemini/oauth_creds.json
       - ~/.gitconfig:/root/.gitconfig
     depends_on:
       - db
