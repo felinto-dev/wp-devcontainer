@@ -166,7 +166,7 @@
             "onAutoForward": "silent"
         }
     },
-    "postCreateCommand": "bash .devcontainer/setup.sh",
+    "postCreateCommand": "npm install -g @anthropic-ai/claude-code && bash .devcontainer/setup.sh",
     "remoteEnv": {
         "WORDPRESS_DB_HOST": "db",
         "WORDPRESS_DB_USER": "wordpress",
