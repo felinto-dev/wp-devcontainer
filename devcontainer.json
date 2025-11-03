@@ -22,7 +22,8 @@
                 "formulahendry.auto-rename-tag",
                 "christian-kohler.path-intellisense",
                 "ms-vscode.vscode-typescript-next",
-                "kilocode.Kilo-Code"
+                "kilocode.Kilo-Code",
+                "Traycer.traycer-vscode"
             ],
             "settings": {
                 //"intelephense.diagnostics.undefinedSuperglobals": false,
